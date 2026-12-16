@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6acbff">
+  <meta name="description" content="跟著小星走過木橋，探訪三座空島，挑戰 ChatGPT Desktop App 的 Chat、Work 與 Codex 六道情境題。">
+  <title>空島大冒險｜ChatGPT Desktop</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffcf37' stroke='%23173354' stroke-width='2' stroke-linejoin='round' d='M16 2l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/%3E%3C/svg%3E">
+  <style>/* STYLES */</style>
+</head>
+<body data-mode="map">
+  <main id="app">
+    <canvas id="world" aria-label="空島地圖，拖曳旋轉，滾動滾輪縮放。可使用關卡按鈕查看各島。"></canvas>
+    <div id="playfield">
+      <button id="replay" class="soft" hidden>重看路線</button>
+    </div>
+    <nav id="pins" aria-label="關卡地圖"></nav>
+    <span id="start-point">起點</span>
+    <div id="map">
+      <h1 aria-label="ChatGPT Desktop 空島大冒險">
+        <svg viewBox="0 0 720 218" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="titlePaint" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="50%" stop-color="white"/><stop offset="100%" stop-color="#fff1c2"/>
+            </linearGradient>
+            <g id="word">
+              <text x="132" y="170" transform="rotate(-8,132,135)">空</text>
+              <text x="246" y="158" transform="rotate(-4,246,115)">島</text>
+              <text x="360" y="155">大</text>
+              <text x="474" y="158" transform="rotate(4,474,115)">冒</text>
+              <text x="588" y="170" transform="rotate(8,588,135)">險</text>
+            </g>
+            <g id="flare" stroke-linejoin="round">
+              <path d="M0 -31Q5 -7 24 0Q6 4 0 31Q-5 5 -24 0Q-6 -6 0 -31Z" stroke="#12385b" stroke-width="8" fill="#ffb224"/>
+              <path d="M0 -29Q6 -4 21 0Q3 3 0 26Q-3 6 -21 0Q-3 -5 0 -29Z" fill="#ffdf47"/>
+              <path d="M0 -20L3 -2L-13 0Q-4 -4 0 -20Z" fill="white"/>
+            </g>
+          </defs>
+          <g class="word" stroke-linejoin="round" stroke-linecap="round">
+            <use href="#word" y="12" stroke="#102f54" stroke-width="20"/>
+            <use href="#word" y="6" stroke="#183f6b" stroke-width="20"/>
+            <use href="#word" y="5" stroke="#62c6f0" stroke-width="6"/>
+            <use href="#word" stroke="#15375b" stroke-width="17"/>
+            <use href="#word" fill="url(#titlePaint)"/>
+          </g>
+          <g class="subtitle">
+            <text x="360" y="44" stroke="#143960" stroke-linejoin="round" stroke-width="12">ChatGPT Desktop</text>
+            <text x="360" y="42" fill="#ffda33" stroke="#ffda33" stroke-width="1">ChatGPT Desktop</text>
+          </g>
+          <use href="#flare" transform="translate(42 104) rotate(-12)"/>
+          <use href="#flare" transform="translate(78 49) rotate(8) scale(.49)"/>
+          <use href="#flare" transform="translate(669 75) rotate(13) scale(1.06)"/>
+          <use href="#flare" transform="translate(687 135) rotate(14) scale(.48)"/>
+        </svg>
+      </h1>
+      <div class="launch">
+        <button class="gold start" id="start" type="button"></button>
+      </div>
+      <button id="center" class="soft" hidden>重設視角</button>
+      <div id="hint"></div>
+      <button class="soft" id="history" hidden></button>
+    </div>
+    <div id="task">
+    <section id="travel" class="paper" hidden>
+      <h2 id="destination" role="status"></h2>
+      <div id="closeup"><canvas id="walk-canvas" aria-hidden="true"></canvas></div>
+      <div id="walk-dock" aria-label="步行控制" role="group">
+        <div class="route">
+          <button id="back-step" aria-label="按住後退" title="按住後退（←）"></button>
+          <span id="origin"></span>
+          <input type="range" id="distance" min="0" max="1000" value="0" step="1" aria-label="步行進度">
+          <span id="goal"></span>
+          <button id="forward-step" aria-label="按住前進" title="按住前進（→）"></button>
+        </div>
+        <div class="walk-buttons">
+          <button id="walking" title="自動步行或暫停（空白鍵）"></button>
+          <button id="pace" title="切換步行速度"></button>
+          <button id="viewpoint"></button>
+          <button id="skip">跳過移動</button>
+        </div>
+      </div>
+    </section>
+    <section id="panel" class="paper" aria-live="polite" tabindex="-1" hidden></section>
+    </div>
+    <header>
+      <button class="soft" id="guide"></button>
+      <div id="hud" hidden></div>
+      <div class="tools">
+        <button id="sound" class="round soft"></button>
+        <button id="screen" class="round soft"></button>
+      </div>
+    </header>
+    <dialog id="dialog" class="paper" aria-labelledby="dialog-title"></dialog>
+    <div id="message" role="status" hidden></div>
+    <noscript>請開啟 JavaScript 後重新載入遊戲。</noscript>
+  </main>
+  <script>/* GAME */</script>
+  <!-- LICENSES -->
+</body>
+</html>
